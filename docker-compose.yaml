@@ -1,0 +1,18 @@
+# Local Airflow for trying the DAGs. UI: http://localhost:8080 (credentials printed in the logs).
+# Real GCS/BigQuery access needs a service-account key mounted and the
+# google_cloud_default connection configured; without it the DAGs still parse and render.
+services:
+  airflow:
+    image: apache/airflow:2.10.4-python3.11
+    command: standalone
+    working_dir: /opt/feedpipe
+    environment:
+      FEEDPIPE_HOME: /opt/feedpipe
+      PYTHONPATH: /opt/feedpipe
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/feedpipe/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # FEEDPIPE_ALERT_WEBHOOK: https://hooks.slack.com/services/...
+    volumes:
+      - ./:/opt/feedpipe
+    ports:
+      - "8080:8080"

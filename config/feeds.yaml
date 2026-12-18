@@ -1,0 +1,30 @@
+# One entry per incoming feed. Adding a feed = adding an entry here; no DAG code changes.
+feeds:
+  - name: card_transactions
+    gcs_bucket: demo-landing-zone
+    gcs_prefix: "card_transactions/{ds}/"
+    schema_file: schemas/card_transactions.json
+    bq_project: demo-project
+    bq_dataset: raw
+    bq_table: card_transactions
+    partition_field: txn_ts
+    expected_by_utc: "05:30"
+    min_rows: 100
+    max_null_ratio:
+      merchant_category: 0.05
+    owner: data-eng
+    tags: [payments]
+
+  - name: customer_snapshot
+    gcs_bucket: demo-landing-zone
+    gcs_prefix: "customer_snapshot/{ds}/"
+    schema_file: schemas/customer_snapshot.json
+    bq_project: demo-project
+    bq_dataset: raw
+    bq_table: customer_snapshot
+    partition_field: snapshot_date
+    expected_by_utc: "07:00"
+    min_rows: 10
+    max_null_ratio:
+      email: 0.10
+    tags: [customers]

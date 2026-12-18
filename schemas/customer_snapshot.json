@@ -1,0 +1,8 @@
+[
+  {"name": "customer_id", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "snapshot_date", "type": "DATE", "mode": "REQUIRED"},
+  {"name": "segment", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "email", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "credit_limit", "type": "NUMERIC", "mode": "NULLABLE"},
+  {"name": "open_accounts", "type": "INTEGER", "mode": "NULLABLE"}
+]
